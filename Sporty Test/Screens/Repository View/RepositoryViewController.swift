@@ -4,10 +4,10 @@ import UIKit
 
 /// A view controller that displays the details of a GitHub repository.
 final class RepositoryViewController: UIViewController {
-    private let minimalRepository: GitHubMinimalRepository
+    private let minimalRepository: Repository
     private let gitHubAPI: GitHubAPI
 
-    init(minimalRepository: GitHubMinimalRepository, gitHubAPI: GitHubAPI) {
+    init(minimalRepository: Repository, gitHubAPI: GitHubAPI) {
         self.minimalRepository = minimalRepository
         self.gitHubAPI = gitHubAPI
 
@@ -42,7 +42,7 @@ final class RepositoryViewController: UIViewController {
 
 /// A view displaying the details of a GitHub repository.
 private struct RepositoryView: View {
-    let minimalRepository: GitHubMinimalRepository
+    let minimalRepository: Repository
     let gitHubAPI: GitHubAPI
 
     @State private var fullRepository: GitHubFullRepository?
@@ -67,7 +67,7 @@ private struct RepositoryView: View {
                 }
 
                 RepositoryValueView(key: "Stars") {
-                    Text("\(minimalRepository.stargazersCount)")
+                    Text("\(minimalRepository.starCount)")
                         .foregroundColor(.secondary)
                 }
 

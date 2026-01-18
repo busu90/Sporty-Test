@@ -38,6 +38,7 @@ final class RepositoryTableViewCell: UITableViewCell {
         let boldDescriptor = baseFont.fontDescriptor.withSymbolicTraits(.traitBold)
         label.font = boldDescriptor.flatMap { UIFont(descriptor: $0, size: 0) } ?? baseFont
         label.adjustsFontForContentSizeCategory = true
+        label.numberOfLines = 0
         return label
     }()
 
@@ -91,7 +92,7 @@ final class RepositoryTableViewCell: UITableViewCell {
 
             starImageView
                 .leadingAnchor
-                .constraint(equalToSystemSpacingAfter: nameLabel.trailingAnchor, multiplier: 1),
+                .constraint(greaterThanOrEqualTo: nameLabel.trailingAnchor, constant: 4),
             starImageView
                 .centerYAnchor
                 .constraint(equalTo: nameLabel.centerYAnchor),
